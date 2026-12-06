@@ -1,0 +1,170 @@
+@import 'tailwindcss';
+
+/*
+ * Design Tokens — Modern Frontend Design (OKLCH Light & Dark Red/Orange Abstract)
+ * Supports seamless switching between Luminous Ivory-Coral Light Mode and
+ * Warm Obsidian-Mahogany Dark Mode via `.dark` on <html>.
+ */
+:root {
+  /* ── LIGHT MODE OKLCH TOKENS ─────────────────────── */
+  --bg: oklch(98.2% 0.008 55);
+  --bg-apricot: oklch(95.5% 0.028 48);
+  --bg-coral: oklch(94.8% 0.032 24);
+  --surface: oklch(100% 0 0 / 0.76);
+  --surface-up: oklch(100% 0 0 / 0.92);
+
+  /* ── TEXT TOKENS (WCAG AA+ >= 4.5:1) ─────────────── */
+  --fg: oklch(17% 0.025 22);
+  --fg-muted: oklch(38% 0.024 25);
+  --fg-dim: oklch(52% 0.02 30);
+
+  /* ── RED & ORANGE EDITORIAL ACCENTS ──────────────── */
+  --primary: oklch(53% 0.205 24);
+  --primary-up: oklch(46% 0.215 22);
+  --primary-soft: oklch(58% 0.19 25 / 0.13);
+  --orange: oklch(64% 0.185 46);
+  --orange-soft: oklch(72% 0.16 50 / 0.16);
+  --champagne: oklch(58% 0.15 48);
+  --border: oklch(28% 0.03 25 / 0.12);
+  --border-faint: oklch(28% 0.03 25 / 0.07);
+  --ring: oklch(53% 0.205 24 / 0.78);
+
+  /* ── TYPOGRAPHY ──────────────────────────────────── */
+  --font-display: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --font-editorial: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* ── RADIUS TOKENS ───────────────────────────────── */
+  --r-xs: 0.375rem;
+  --r-sm: 0.625rem;
+  --r: 1rem;
+  --r-lg: 1.5rem;
+  --r-xl: 2rem;
+  --r-full: 9999px;
+
+  /* ── MOTION TOKENS ───────────────────────────────── */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 160ms;
+  --dur-base: 280ms;
+  --dur-slow: 520ms;
+}
+
+/* ── DARK MODE OKLCH TOKENS (Warm Obsidian + Ember Red & Amber Orange) ── */
+html.dark {
+  color-scheme: dark;
+  --bg: oklch(11.5% 0.024 22);
+  --bg-apricot: oklch(18% 0.045 42);
+  --bg-coral: oklch(16% 0.055 20);
+  --surface: oklch(18% 0.026 24 / 0.72);
+  --surface-up: oklch(23% 0.03 26 / 0.88);
+
+  --fg: oklch(96.5% 0.01 55);
+  --fg-muted: oklch(78% 0.02 42);
+  --fg-dim: oklch(59% 0.02 36);
+
+  --primary: oklch(67% 0.195 25);
+  --primary-up: oklch(74% 0.19 26);
+  --primary-soft: oklch(67% 0.195 25 / 0.2);
+  --orange: oklch(75% 0.165 50);
+  --orange-soft: oklch(75% 0.165 50 / 0.2);
+  --champagne: oklch(78% 0.13 55);
+  --border: oklch(100% 0 0 / 0.14);
+  --border-faint: oklch(100% 0 0 / 0.08);
+  --ring: oklch(75% 0.165 50 / 0.85);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color-scheme: light;
+    overflow-x: clip;
+    transition: background-color 320ms var(--ease-out), color 260ms var(--ease-out);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg);
+    color: var(--fg);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: oklch(58% 0.19 25 / 0.25);
+    color: var(--fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+}
+
+.editorial-grain::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.018;
+  background-size: 160px 160px;
+  background-repeat: repeat;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes abstract-drift-a {
+  0%,
+  100% {
+    transform: translate3d(0%, 0%, 0) scale(1) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-2.5%, 1.8%, 0) scale(1.06) rotate(4deg);
+  }
+}
+
+@keyframes abstract-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0%, 0%, 0) scale(1.02) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(2.5%, -2%, 0) scale(1.08) rotate(-5deg);
+  }
+}
+
+.animate-abstract-a {
+  animation: abstract-drift-a 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-abstract-b {
+  animation: abstract-drift-b 27s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-abstract-a,
+  .animate-abstract-b {
+    animation: none !important;
+  }
+}

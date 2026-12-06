@@ -1,0 +1,251 @@
+/*
+ * Adaptive Light & Dark Apple Liquid Glass Material System
+ * Chromium uses SVG feDisplacementMap edge lensing; Safari/Firefox gracefully
+ * fall back to frosted blur/saturate/brightness with crystal rim highlights.
+ */
+
+.lg-filter-root {
+  position: absolute !important;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.lg-surface {
+  --lg-radius: 24px;
+  --lg-blur: 0.45px;
+  --lg-fallback-blur: 18px;
+  --lg-tint: oklch(100% 0 0 / 0.72);
+  --lg-border: oklch(100% 0 0 / 0.86);
+  --lg-saturate: 1.68;
+  --lg-brightness: 1.03;
+  --lg-contrast: 1.04;
+  --lg-filter-url: none;
+  --lg-light-x: 82%;
+  --lg-light-y: 14%;
+  --lg-glare: 0.52;
+  --lg-elastic-x: 0px;
+  --lg-elastic-y: 0px;
+  --lg-press-scale: 1;
+  --lg-highlight: linear-gradient(
+    160deg,
+    oklch(100% 0 0 / 0.78) 0%,
+    oklch(100% 0 0 / 0.28) 38%,
+    oklch(100% 0 0 / 0.08) 68%,
+    oklch(100% 0 0 / 0.36) 100%
+  );
+  --lg-shadow:
+    0 22px 56px oklch(35% 0.06 28 / 0.12),
+    0 4px 16px oklch(35% 0.05 28 / 0.06),
+    inset 0 1.5px 0 oklch(100% 0 0 / 0.96),
+    inset 0 -1px 1px oklch(65% 0.05 32 / 0.16),
+    inset 0 0 26px oklch(100% 0 0 / 0.38);
+  --lg-shadow-active:
+    0 28px 68px oklch(35% 0.08 26 / 0.17),
+    0 0 36px oklch(58% 0.18 30 / 0.13),
+    inset 0 1.5px 0 oklch(100% 0 0 / 0.98),
+    inset 0 -1px 1px oklch(60% 0.06 30 / 0.22),
+    inset 0 0 32px oklch(100% 0 0 / 0.45);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--fg);
+  border: 1px solid var(--lg-border);
+  border-radius: var(--lg-radius);
+  background: var(--lg-highlight), var(--lg-tint);
+  background-clip: padding-box;
+  box-shadow: var(--lg-shadow);
+  backdrop-filter: blur(var(--lg-fallback-blur))
+    saturate(var(--lg-saturate))
+    brightness(var(--lg-brightness))
+    contrast(var(--lg-contrast));
+  -webkit-backdrop-filter: blur(var(--lg-fallback-blur))
+    saturate(var(--lg-saturate))
+    brightness(var(--lg-brightness))
+    contrast(var(--lg-contrast));
+  transform: translate3d(0, 0, 0);
+}
+
+.lg-surface > :not(.lg-filter-root) {
+  position: relative;
+  z-index: 2;
+}
+
+.lg-surface.lg-svg-ok.lg-map-ready {
+  backdrop-filter: var(--lg-filter-url)
+    blur(var(--lg-blur))
+    saturate(var(--lg-saturate))
+    brightness(var(--lg-brightness))
+    contrast(var(--lg-contrast));
+  -webkit-backdrop-filter: var(--lg-filter-url)
+    blur(var(--lg-blur))
+    saturate(var(--lg-saturate))
+    brightness(var(--lg-brightness))
+    contrast(var(--lg-contrast));
+}
+
+.lg-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at var(--lg-light-x) var(--lg-light-y),
+      oklch(100% 0 0 / calc(var(--lg-glare) * 0.65)),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at calc(100% - var(--lg-light-x)) calc(100% - var(--lg-light-y)),
+      oklch(75% 0.14 40 / calc(var(--lg-glare) * 0.22)),
+      transparent 38%
+    ),
+    radial-gradient(120% 70% at 50% -18%, oklch(100% 0 0 / 0.35), transparent 58%);
+  opacity: 0.95;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+
+.lg-surface::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0 1px oklch(100% 0 0 / 0.45),
+    inset 0 1px 0 oklch(100% 0 0 / 0.78),
+    inset 0 -1px 0 oklch(45% 0.04 30 / 0.12);
+}
+
+.lg-regular {
+  --lg-tint: oklch(100% 0 0 / 0.84);
+  --lg-blur: 1.5px;
+  --lg-fallback-blur: 20px;
+}
+
+.lg-clear {
+  --lg-tint: oklch(100% 0 0 / 0.52);
+  --lg-border: oklch(100% 0 0 / 0.9);
+}
+
+.lg-tinted {
+  --lg-tint: oklch(99% 0.008 48 / 0.86);
+  --lg-border: oklch(100% 0 0 / 0.92);
+}
+
+/* ── DARK MODE LIQUID GLASS TOKENS ───────────────── */
+html.dark .lg-surface {
+  --lg-border: oklch(100% 0 0 / 0.18);
+  --lg-brightness: 1.06;
+  --lg-contrast: 1.08;
+  --lg-highlight: linear-gradient(
+    162deg,
+    oklch(100% 0 0 / 0.18) 0%,
+    oklch(100% 0 0 / 0.05) 38%,
+    oklch(100% 0 0 / 0.015) 68%,
+    oklch(75% 0.165 50 / 0.08) 100%
+  );
+  --lg-shadow:
+    0 24px 60px oklch(0% 0 0 / 0.48),
+    0 4px 16px oklch(0% 0 0 / 0.28),
+    inset 0 1px 0 oklch(100% 0 0 / 0.34),
+    inset 0 -1px 1px oklch(0% 0 0 / 0.35),
+    inset 0 0 24px oklch(100% 0 0 / 0.05);
+  --lg-shadow-active:
+    0 30px 72px oklch(0% 0 0 / 0.6),
+    0 0 38px oklch(67% 0.195 25 / 0.18),
+    inset 0 1px 0 oklch(100% 0 0 / 0.48),
+    inset 0 -1px 1px oklch(0% 0 0 / 0.4),
+    inset 0 0 28px oklch(100% 0 0 / 0.08);
+}
+
+html.dark .lg-surface::before {
+  background:
+    radial-gradient(
+      circle at var(--lg-light-x) var(--lg-light-y),
+      oklch(100% 0 0 / calc(var(--lg-glare) * 0.32)),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at calc(100% - var(--lg-light-x)) calc(100% - var(--lg-light-y)),
+      oklch(75% 0.165 50 / calc(var(--lg-glare) * 0.2)),
+      transparent 36%
+    ),
+    radial-gradient(120% 70% at 50% -18%, oklch(100% 0 0 / 0.14), transparent 58%);
+}
+
+html.dark .lg-surface::after {
+  box-shadow:
+    inset 0 0 0 1px oklch(100% 0 0 / 0.12),
+    inset 0 1px 0 oklch(100% 0 0 / 0.32),
+    inset 0 -1px 0 oklch(0% 0 0 / 0.35);
+}
+
+html.dark .lg-regular {
+  --lg-tint: oklch(18% 0.028 24 / 0.72);
+}
+
+html.dark .lg-clear {
+  --lg-tint: oklch(22% 0.03 26 / 0.48);
+  --lg-border: oklch(100% 0 0 / 0.24);
+}
+
+html.dark .lg-tinted {
+  --lg-tint: oklch(15% 0.025 22 / 0.84);
+  --lg-border: oklch(100% 0 0 / 0.2);
+}
+
+.lg-interactive {
+  transition:
+    transform var(--dur-base) var(--ease-expo),
+    border-color var(--dur-base) var(--ease-out),
+    box-shadow var(--dur-base) var(--ease-out);
+  transform: translate3d(var(--lg-elastic-x), var(--lg-elastic-y), 0)
+    scale(var(--lg-press-scale));
+}
+
+.lg-interactive:hover,
+.lg-interactive:focus-visible {
+  --lg-glare: 0.78;
+  box-shadow: var(--lg-shadow-active);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lg-interactive,
+  .lg-interactive:hover,
+  .lg-interactive:focus-visible {
+    transform: none;
+    transition: box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .lg-surface {
+    --lg-tint: oklch(99% 0.004 45 / 0.95);
+    --lg-border: oklch(25% 0.02 25 / 0.48);
+  }
+  html.dark .lg-surface {
+    --lg-tint: oklch(12% 0.02 24 / 0.95);
+    --lg-border: oklch(100% 0 0 / 0.55);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .lg-surface,
+  .lg-surface.lg-svg-ok {
+    --lg-tint: oklch(98.5% 0.005 45 / 0.98);
+    background: oklch(98.5% 0.005 45 / 0.98);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  html.dark .lg-surface,
+  html.dark .lg-surface.lg-svg-ok {
+    --lg-tint: oklch(13% 0.02 24 / 0.98);
+    background: oklch(13% 0.02 24 / 0.98);
+  }
+}
